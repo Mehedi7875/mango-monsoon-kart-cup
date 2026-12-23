@@ -1,0 +1,22 @@
+name: unzip-entry
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unzip.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract entry at repo root
+        run: |
+          unzip -o kart-racer.zip
+          ls -la
+          git config user.name 'Mehedi7875'
+          git config user.email 'Mehedi7875@users.noreply.github.com'
+          git add -A
+          git commit -m 'Extract Mango Monsoon Kart Cup entry at root' || echo 'nothing to commit'
+          git push
