@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango Monsoon Kart Cup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Mango Monsoon Kart Cup game canvas"></canvas>
+
+  <section id="menu" class="panel">
+    <p class="kicker">8 karts · 3 laps · items, drifts and shortcuts</p>
+    <h1>Mango Monsoon<br>Kart Cup</h1>
+    <p class="sub">Race Rina, Arif, Mitu and five more through monsoon streets,
+      a sunset beach and a firefly-lit mangrove rally. Grab item crates,
+      drift the hairpins, and cross the finish first.</p>
+    <div id="trackCards" role="radiogroup" aria-label="Choose a track"></div>
+    <button id="startBtn" class="big">🏁 Start race</button>
+    <p class="keys">
+      <span><kbd>W</kbd>/<kbd>↑</kbd> drive</span>
+      <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+      <span><kbd>Space</kbd> drift</span>
+      <span><kbd>Shift</kbd> / <kbd>E</kbd> item</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>M</kbd> mute</span>
+    </p>
+  </section>
+
+  <section id="results" class="panel hidden">
+    <p class="kicker" id="resultKicker">Race finished</p>
+    <h2 id="resultTitle">🏆 You win!</h2>
+    <ol id="resultList"></ol>
+    <button id="againBtn" class="big">Race again</button>
+    <button id="menuBtn" class="ghost">Change track</button>
+  </section>
+
+  <div id="touch" aria-hidden="true">
+    <div class="touch-left">
+      <button data-key="left">◀</button>
+      <button data-key="right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button data-key="item">🎁</button>
+      <button data-key="drift">💨</button>
+      <button data-key="down">▼</button>
+      <button data-key="up">▲</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
